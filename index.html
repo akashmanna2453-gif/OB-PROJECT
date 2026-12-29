@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="The Motivation Arena - a cinematic, interactive BMS game-show presentation.">
+  <title>The Motivation Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to presentation</a>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cinema-bars" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-go="opening" aria-label="Return to opening">
+      <span class="brand-mark">MA</span>
+      <span class="brand-copy">THE MOTIVATION ARENA</span>
+    </button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button type="button" data-go="opening">Opening</button>
+      <button type="button" data-go="show">The Show</button>
+      <button type="button" data-go="panel">Panel</button>
+      <button type="button" data-go="players">Players</button>
+      <button type="button" data-go="presentation">Main Presentation</button>
+      <button type="button" data-go="final-round">Final Round</button>
+      <button type="button" data-go="credits">Credits</button>
+    </nav>
+    <div class="top-actions">
+      <button id="soundToggle" class="icon-button" type="button" aria-label="Enable sound" aria-pressed="false">
+        <span class="sound-icon" aria-hidden="true">♫</span><span id="soundLabel">SOUND OFF</span>
+      </button>
+      <button id="fullscreenToggle" class="icon-button" type="button" aria-label="Enter fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1" aria-live="polite">
+    <section id="opening" class="view opening-view is-active" aria-labelledby="openingTitle">
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="opening-content">
+        <p class="eyebrow">A GAME-SHOW INSPIRED BMS EXPERIENCE</p>
+        <h1 id="openingTitle">THE MOTIVATION<br><em>ARENA</em></h1>
+        <p class="opening-tagline">THE STAGE IS YOURS.</p>
+        <p class="opening-support">EIGHT PLAYERS. ONE EXPERIENCE. ZERO ORDINARY PRESENTATIONS.</p>
+        <button id="enterArena" class="primary-button" type="button">
+          <span>ENTER THE ARENA</span><b aria-hidden="true">→</b>
+        </button>
+      </div>
+      <div class="opening-footer" aria-hidden="true">
+        <span>LIVE PRESENTATION</span><i></i><span>08 CONTESTANTS</span><i></i><span>ONE CHALLENGE</span>
+      </div>
+    </section>
+
+    <section id="show" class="view show-view" aria-labelledby="showTitle">
+      <div class="section-grid">
+        <div class="show-copy">
+          <p class="eyebrow">WELCOME TO THE MOTIVATION ARENA</p>
+          <h2 id="showTitle">TODAY'S<br><em>CHALLENGE</em></h2>
+          <p class="display-question">UNDERSTANDING WHAT DRIVES EMPLOYEE PERFORMANCE.</p>
+          <p class="lead">Motivation creates the drive to act. Performance turns that drive into results. Together, they shape organisational success.</p>
+          <button class="primary-button" type="button" data-go="panel">MEET THE PANEL <b>→</b></button>
+        </div>
+        <div class="show-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="core"><span>M</span><small>MOTIVATION</small></div>
+          <div class="visual-label label-one">DRIVE</div>
+          <div class="visual-label label-two">PERFORMANCE</div>
+          <div class="visual-label label-three">SUCCESS</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel" class="view panel-view" aria-labelledby="panelTitle">
+      <div class="section-heading">
+        <p class="eyebrow">THE PEOPLE BEHIND THE EXPERIENCE</p>
+        <h2 id="panelTitle">PANEL <em>HOSTS</em></h2>
+      </div>
+      <div class="host-grid">
+        <article class="host-card">
+          <div class="host-number">01</div>
+          <div class="host-silhouette" aria-hidden="true"><span></span></div>
+          <p>PANEL HOST 01</p>
+          <h3 contenteditable="true" spellcheck="false" aria-label="Editable host name">AKASH MANNA</h3>
+          <span class="host-role">ARENA HOST</span>
+        </article>
+        <article class="host-card">
+          <div class="host-number">02</div>
+          <div class="host-silhouette" aria-hidden="true"><span></span></div>
+          <p>PANEL HOST 02</p>
+          <h3 contenteditable="true" spellcheck="false" aria-label="Editable host name">MANISH SAHU</h3>
+          <span class="host-role">ARENA HOST</span>
+        </article>
+      </div>
+      <div class="section-actions">
+        <button class="secondary-button" type="button" data-go="show">← BACK</button>
+        <button class="primary-button" type="button" data-go="players">ENTER PLAYER REGISTRY <b>→</b></button>
+      </div>
+    </section>
+
+    <section id="players" class="view registry-view" aria-labelledby="playersTitle">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">CONTESTANT ROSTER</p>
+        <h2 id="playersTitle">THE <em>EIGHT</em></h2>
+      </div>
+      <div id="playerRegistry" class="player-grid"></div>
+      <div class="section-actions">
+        <button class="secondary-button" type="button" data-go="panel">← PANEL</button>
+        <button class="primary-button" type="button" id="beginShow">BEGIN THE CHALLENGE <b>→</b></button>
+      </div>
+    </section>
+
+    <section id="presentation" class="view presentation-view" aria-labelledby="presentationTitle">
+      <div id="introStage" class="intro-stage" aria-hidden="true">
+        <div class="intro-rings"></div>
+        <p class="eyebrow">THE NEXT CONTESTANT IS...</p>
+        <p class="intro-id-label">PLAYER ID</p>
+        <div id="introNumber" class="intro-number">IT096</div>
+        <h2 id="introName">LISHA PADHY</h2>
+        <p id="introTopic" class="intro-topic"></p>
+      </div>
+      <article id="playerStage" class="player-stage">
+        <div class="stage-topline">
+          <span id="stagePlayer">PLAYER IT096</span>
+          <span id="stageIndex">01 / 08</span>
+        </div>
+        <div id="topicVisual" class="topic-visual" aria-hidden="true"></div>
+        <div class="stage-content">
+          <p id="stageTopicLabel" class="eyebrow"></p>
+          <h2 id="presentationTitle"></h2>
+          <p id="stageOpening" class="stage-opening"></p>
+          <div id="stageDetails" class="stage-details"></div>
+          <div id="stageExample" class="stage-example"></div>
+          <p id="stageTakeaway" class="stage-takeaway"></p>
+        </div>
+        <div class="presentation-controls">
+          <button id="previousPlayer" class="control-button" type="button">← PREVIOUS</button>
+          <button id="registryReturn" class="control-button" type="button">PLAYER REGISTRY</button>
+          <button id="nextPlayer" class="control-button next-control" type="button">NEXT PLAYER →</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="final-round" class="view final-round-view" aria-labelledby="finalRoundTitle">
+      <div class="final-round-content">
+        <p class="eyebrow">THE FINAL ROUND</p>
+        <h2 id="finalRoundTitle">TWO PLAYERS<br><em>REMAIN.</em></h2>
+        <p>CONCLUSION ROUND · PLAYERS IT043 &amp; IT071</p>
+        <button id="startFinalRound" class="primary-button" type="button">ENTER THE FINAL ROUND <b>→</b></button>
+      </div>
+    </section>
+
+    <section id="credits" class="view credits-view" aria-labelledby="creditsTitle">
+      <div class="credits-content">
+        <p class="eyebrow">ALL PLAYERS HAVE COMPLETED THE CHALLENGE</p>
+        <h2 id="creditsTitle">MOTIVATION DRIVES PEOPLE.<br>PEOPLE DRIVE PERFORMANCE.<br><em>PERFORMANCE DRIVES SUCCESS.</em></h2>
+        <div class="credits-divider"></div>
+        <h3>THANK YOU FOR BEING PART OF<br>THE MOTIVATION ARENA.</h3>
+        <div class="credits-list">
+          <div><span>PRESENTED BY</span><strong>GROUP 7</strong></div>
+          <div><span>PANEL HOST 01</span><strong class="credit-host">AKASH MANNA</strong></div>
+          <div><span>PANEL HOST 02</span><strong class="credit-host">MANISH SAHU</strong></div>
+        </div>
+        <div class="credits-players" id="creditsPlayers"></div>
+        <button id="restartShow" class="primary-button" type="button">RESTART SHOW <b>↺</b></button>
+      </div>
+    </section>
+  </main>
+
+  <div id="transitionCurtain" class="transition-curtain" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
