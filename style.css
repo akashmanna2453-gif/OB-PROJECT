@@ -87,7 +87,7 @@ button:focus-visible, [contenteditable]:focus-visible {
 
 #app { position: relative; min-height: 100vh; }
 .view {
-  display: none; min-height: 100vh; height: 100vh; position: relative; overflow: hidden;
+  display: none; min-height: 100svh; height: 100svh; position: relative; overflow-x:hidden; overflow-y:auto;
   padding: 112px 6vw 64px; background: var(--black);
 }
 .view.is-active { display: block; animation: viewIn .75s var(--ease) both; }
@@ -247,7 +247,7 @@ h2 em, h1 em { color: var(--red); font-style: normal; }
 .player-stage {
   height:100svh; min-height:100svh; padding:88px 6vw 16px;
   display:grid; grid-template-rows:auto minmax(0,1fr) auto;
-  gap:10px; overflow:hidden; opacity:1;transition:opacity .5s;
+  gap:10px; overflow-x:hidden; overflow-y:auto; opacity:1;transition:opacity .5s;
 }
 .player-stage.is-hidden { opacity:0; }
 .stage-topline { display:flex;justify-content:space-between;margin:0;color:#777;font:700 12px var(--display);letter-spacing:2px; }
@@ -309,11 +309,26 @@ h2 em, h1 em { color: var(--red); font-style: normal; }
   .player-grid { grid-template-columns:repeat(2,1fr); }
   .topic-visual { opacity:.08; }
 }
+@media (max-height:720px) and (min-width:701px) {
+  .view { padding-top:92px;padding-bottom:24px; }
+  .section-heading { margin-bottom:24px; }
+  .section-heading h2 { font-size:clamp(48px,6vw,76px); }
+  .host-card { min-height:300px!important;padding:24px; }
+  .host-silhouette { margin:8px auto 18px;transform:scale(.82); }
+  .host-number { font-size:100px; }
+  .section-actions { margin-top:20px; }
+  .player-card { min-height:174px;height:174px;padding:16px; }
+  .player-card h3 { font-size:22px; }
+  .credits-view { padding-top:76px;padding-bottom:12px; }
+  .credits-divider { margin:10px auto 12px; }
+  .credits-content h3 { margin-bottom:10px; }
+  .credits-players { margin:8px 0 10px; }
+}
 @media (max-width:700px) {
   .topbar { height:64px;padding:0 16px; }
   .brand-copy { display:none; }
   #soundLabel { display:none; }
-  .view { padding:94px 18px 50px; }
+  .view { padding:94px 18px calc(50px + env(safe-area-inset-bottom)); }
   .opening-view { padding:90px 16px 55px; }
   .opening-content h1 { font-size:18vw; }
   .opening-support { font-size:10px;line-height:1.6; }
@@ -372,6 +387,79 @@ h2 em, h1 em { color: var(--red); font-style: normal; }
   .credits-players { grid-template-columns:repeat(2,1fr);margin:8px 0 12px; }
   .credits-players div { padding:6px;font-size:8px; }
   .credits-content > .primary-button { min-height:40px;font-size:10px; }
+}
+@media (max-width:480px) {
+  .topbar { padding:0 12px; }
+  .top-actions { gap:6px; }
+  .icon-button { height:34px;min-width:34px;padding:0 8px; }
+  .opening-content h1 { font-size:19vw; }
+  .opening-tagline { margin-top:24px;font-size:20px;letter-spacing:.12em; }
+  .opening-support { max-width:290px;margin-left:auto;margin-right:auto; }
+  .opening-footer { gap:6px;font-size:7px;letter-spacing:1px; }
+  .opening-footer i { width:8px; }
+  .show-copy h2 { font-size:56px; }
+  .display-question { font-size:21px; }
+  .lead { font-size:15px; }
+  .show-visual { height:280px; }
+  .orbit { width:250px;height:250px; }
+  .orbit-two { width:185px;height:185px; }
+  .core { width:125px;height:125px; }
+  .core span { font-size:58px; }
+  .core small { font-size:8px; }
+  .host-grid { gap:12px; }
+  .host-card { min-height:300px;padding:22px; }
+  .host-silhouette { transform:scale(.82);margin:0 auto 12px; }
+  .host-card h3 { font-size:32px; }
+  .host-role { bottom:22px;right:22px; }
+  .section-actions { width:100%;gap:8px; }
+  .section-actions button { flex:1;padding:0 10px;gap:8px;font-size:10px;line-height:1.15; }
+  .player-grid { gap:7px; }
+  .player-card { min-height:160px;height:160px;padding:12px; }
+  .player-card-number { font-size:22px;letter-spacing:1px; }
+  .player-card h3 { font-size:17px; }
+  .player-card p { font-size:9px; }
+  .stage-content h2 { font-size:34px; }
+  .stage-opening { font-size:12px; }
+  .presentation-controls { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .control-button { min-width:0;padding:0 6px;font-size:8px;letter-spacing:.4px; }
+  .intro-stage { padding:84px 14px 36px; }
+  .intro-number { font-size:20vw; }
+  .intro-stage h2 { font-size:34px; }
+  .intro-topic { font-size:14px; }
+  .final-round-content { width:100%; }
+  .final-round-content h2 { font-size:18vw; }
+  .final-round-content p:not(.eyebrow) { font-size:11px;letter-spacing:1.5px; }
+  .credits-content h2 { font-size:29px; }
+  .credits-content h3 { font-size:21px; }
+  .credits-list strong { font-size:12px; }
+  .credits-players { grid-template-columns:1fr 1fr; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .topbar { height:56px;top:0; }
+  .view { padding-top:68px;padding-bottom:18px; }
+  .opening-view { padding-top:64px;padding-bottom:24px; }
+  .opening-content h1 { font-size:15vh; }
+  .opening-tagline { margin:16px 0 8px;font-size:22px; }
+  .opening-support { margin-bottom:18px; }
+  .opening-footer { bottom:12px; }
+  .intro-stage { padding-top:62px;padding-bottom:20px; }
+  .intro-rings { width:55vh;height:55vh; }
+  .intro-number { font-size:16vh; }
+  .intro-stage h2 { margin:12px 0 6px;font-size:34px; }
+  .intro-topic { font-size:14px; }
+  .player-stage { height:100svh;padding:62px 4vw 8px; }
+  .stage-content h2 { font-size:32px; }
+  .stage-opening { font-size:12px; }
+  .detail-card p { font-size:10px; }
+  .stage-example { font-size:10px; }
+  .stage-takeaway { font-size:14px; }
+  .presentation-controls { padding-top:6px; }
+  .control-button { min-height:36px; }
+  .credits-view { padding-top:62px;padding-bottom:8px; }
+  .credits-content h2 { font-size:28px;margin-bottom:8px; }
+  .credits-content h3 { font-size:20px;margin-bottom:8px; }
+  .credits-divider { margin:8px auto 10px; }
+  .credits-players { margin:6px 0 8px; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
